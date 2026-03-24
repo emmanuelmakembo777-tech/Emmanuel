@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Roviin Business Solutions — Zambia's #1 Business Growth Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --gold:#E8A020;
+  --gold2:#F5C842;
+  --amber:#FF8C00;
+  --emerald:#00C896;
+  --teal:#0EC4B5;
+  --crimson:#E83535;
+  --navy:#050F1C;
+  --navy2:#0A1929;
+  --navy3:#0F2540;
+  --slate:#1A3050;
+  --white:#FEFDF8;
+  --offwhite:#F5F0E8;
+  --muted:#7A9BB5;
+  --card:#0D1E32;
+  --border:rgba(232,160,32,0.18);
+  --border2:rgba(255,255,255,0.07);
+  --r:14px;
+  --sh:0 24px 80px rgba(0,0,0,0.5);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden;cursor:default}
+
+/* ══ CUSTOM CURSOR ══ */
+.cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.2s,height 0.2s,background 0.2s;mix-blend-mode:screen}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(232,160,32,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.18s ease}
+body:hover .cursor{opacity:1}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--navy)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--amber));border-radius:2px}
+
+/* ══ PAGES ══ */
+.page{display:none;min-height:100vh;animation:fadePageIn 0.5s ease both}
+.page.active{display:block}
+@keyframes fadePageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ NAV ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 56px;
+  background:rgba(5,15,28,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:padding 0.3s;
+}
+nav.scrolled{padding:10px 56px}
+.nav-brand{display:flex;align-items:center;gap:13px;text-decoration:none;cursor:pointer}
+.nav-mark{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:800;font-size:22px;color:var(--navy);
+}
+.nav-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:18px;color:var(--white);line-height:1.1}
+.nav-name small{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:500;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase}
+.nav-links{display:flex;gap:6px;align-items:center;list-style:none}
+.nav-links button{
+  background:transparent;border:none;cursor:pointer;
+  padding:8px 16px;border-radius:8px;
+  color:var(--muted);font-size:13.5px;font-weight:500;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition:background 0.2s,color 0.2s;
+}
+.nav-links button:hover,.nav-links button.active{background:rgba(232,160,32,0.1);color:var(--gold)}
+.nav-cta-btn{
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  color:var(--navy);padding:10px 26px;border-radius:8px;
+  font-weight:700;font-size:13px;border:none;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 4px 20px rgba(232,160,32,0.35);
+}
+.nav-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,160,32,0.5)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:transparent;border:none;cursor:pointer;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:72px;left:0;right:0;background:var(--navy2);border-bottom:1px solid var(--border);padding:20px;z-index:499;flex-direction:column;gap:8px}
+.mobile-menu.open{display:flex}
+.mobile-menu button{background:transparent;border:none;cursor:pointer;padding:12px 16px;color:var(--white);font-size:15px;font-family:'Plus Jakarta Sans',sans-serif;text-align:left;border-radius:8px}
+.mobile-menu button:hover{background:rgba(232,160,32,0.1);color:var(--gold)}
+
+/* ══ HERO ══ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 56px 80px;overflow:hidden}
+.hero-bg-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=1600&q=80') center/cover no-repeat;
+  filter:brightness(0.28);z-index:0;
+}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(120deg,rgba(5,15,28,0.96) 45%,rgba(5,15,28,0.6) 100%),
+             linear-gradient(0deg,rgba(5,15,28,0.8) 0%,transparent 50%);
+}
+.hero-glow{position:absolute;top:10%;right:15%;width:500px;height:500px;background:radial-gradient(circle,rgba(232,160,32,0.12) 0%,transparent 70%);z-index:1;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:700px}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--border);border-radius:100px;
+  padding:7px 18px;margin-bottom:30px;
+  font-size:12px;color:var(--gold);font-weight:600;letter-spacing:0.06em;
+  background:rgba(232,160,32,0.06);
+  animation:slideDown 0.7s ease both;
+}
+.pill-dot{width:7px;height:7px;background:var(--emerald);border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.5)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,7vw,88px);
+  line-height:1.02;font-weight:800;
+  color:var(--white);margin-bottom:26px;
+  animation:slideUp 0.8s 0.1s ease both;
+}
+.hero h1 .gold{
+  color:transparent;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--amber));
+  -webkit-background-clip:text;background-clip:text;
+}
+.hero p{font-size:17px;color:rgba(255,255,255,0.68);line-height:1.75;max-width:560px;margin-bottom:44px;animation:slideUp 0.8s 0.2s ease both;font-weight:300}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:slideUp 0.8s 0.3s ease both}
+.btn-hero-pri{
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  color:var(--navy);padding:16px 36px;border-radius:10px;
+  font-weight:800;font-size:15px;border:none;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  box-shadow:0 8px 32px rgba(232,160,32,0.4);
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.btn-hero-pri:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(232,160,32,0.55)}
+.btn-hero-sec{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.18);
+  color:var(--white);padding:16px 36px;border-radius:10px;
+  font-weight:600;font-size:15px;cursor:pointer;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  transition:background 0.2s,border-color 0.2s;
+  display:inline-flex;align-items:center;gap:10px;
+  backdrop-filter:blur(8px);
+}
+.btn-hero-sec:hover{background:rgba(232,160,32,0.1);border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+  position:absolute;bottom:50px;right:56px;z-index:2;
+  display:flex;gap:20px;animation:slideLeft 0.9s 0.5s ease both;
+}
+@keyframes slideLeft{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.hero-stat-card{
+  background:rgba(13,30,50,0.85);
+  border:1px solid var(--border);
+  border-radius:14px;padding:20px 26px;text-align:center;
+  backdrop-filter:blur(12px);
+}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:800;color:var(--gold);line-height:1}
+.hero-stat-label{font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══ TICKER ══ */
+.ticker{background:linear-gradient(90deg,var(--gold),var(--amber),var(--gold));padding:12px 0;overflow:hidden}
+.ticker-inner{display:flex;animation:ticker 30s linear infinite;width:max-content}
+.ticker-item{font-size:12px;font-weight:700;color:var(--navy);padding:0 40px;letter-spacing:0.06em;text-transform:uppercase;white-space:nowrap}
+.ticker-item span{opacity:0.5;margin:0 10px}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══ STATS ROW ══ */
+.stats-row{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-cell{padding:44px 20px;text-align:center;border-right:1px solid var(--border2);position:relative;overflow:hidden}
+.stat-cell:last-child{border-right:none}
+.stat-cell::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,160,32,0.04),transparent);opacity:0;transition:opacity 0.3s}
+.stat-cell:hover::before{opacity:1}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-l{font-size:13px;color:var(--muted);margin-top:6px;font-weight:500}
+
+/* ══ SECTION BASE ══ */
+section{padding:100px 56px;position:relative}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.sec-label::before{content:'';width:28px;height:2px;background:linear-gradient(90deg,var(--gold),var(--amber));border-radius:2px}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,60px);font-weight:800;line-height:1.06;color:var(--white);margin-bottom:18px}
+.sec-title .hi{color:transparent;background:linear-gradient(90deg,var(--gold),var(--amber));-webkit-background-clip:text;background-clip:text}
+.sec-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:580px;font-weight:300}
+
+/* ══ SERVICES ══ */
+#page-home .services-section{background:var(--navy2)}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.srv-card{
+  background:var(--card);border:1px solid var(--border2);border-radius:var(--r);
+  padding:34px;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform 0.35s,border-color 0.35s,box-shadow 0.35s;
+}
+.srv-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--amber));transform:scaleX(0);transform-origin:left;transition:transform 0.35s}
+.srv-card:hover{transform:translateY(-8px);border-color:rgba(232,160,32,0.4);box-shadow:0 24px 60px rgba(0,0,0,0.4)}
+.srv-card:hover::after{transform:scaleX(1)}
+.srv-img{width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:22px;display:block}
+.srv-icon-wrap{width:54px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;background:rgba(232,160,32,0.1);border:1px solid var(--border)}
+.srv-card h3{font-size:18px;font-weight:700;color:var(--white);margin-bottom:10px}
+.srv-card p{font-size:13.5px;color:var(--muted);line-height:1.68;margin-bottom:18px}
+.srv-link{font-size:13px;font-weight:700;color:var(--gold);display:inline-flex;align-items:center;gap:6px;transition:gap 0.2s}
+.srv-card:hover .srv-link{gap:10px}
+
+/* ══ ABOUT SECTION ══ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-imgs{position:relative;height:580px}
+.about-img-main{width:78%;height:440px;object-fit:cover;border-radius:20px;position:absolute;top:0;left:0;box-shadow:var(--sh)}
+.about-img-inset{width:56%;height:260px;object-fit:cover;border-radius:16px;position:absolute;bottom:0;right:0;border:4px solid var(--navy2);box-shadow:var(--sh)}
+.about-badge{
+  position:absolute;top:30px;right:0;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  color:var(--navy);padding:16px 22px;border-radius:14px;
+  font-weight:800;font-size:13px;text-align:center;
+  box-shadow:0 12px 30px rgba(232,160,32,0.4);z-index:2;
+}
+.about-badge b{display:block;font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1}
+.about-checks{list-style:none;margin:28px 0;display:flex;flex-direction:column;gap:14px}
+.about-checks li{display:flex;align-items:flex-start;gap:14px;font-size:14.5px;color:rgba(255,255,255,0.8);line-height:1.5}
+.check-icon{width:26px;height:26px;border-radius:50%;background:rgba(0,200,150,0.15);border:1px solid rgba(0,200,150,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;color:var(--emerald)}
+
+/* ══ TEAM ══ */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+.team-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s}
+.team-card:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.team-img{width:100%;height:220px;object-fit:cover;object-position:top;display:block;transition:transform 0.5s}
+.team-card:hover .team-img{transform:scale(1.06)}
+.team-info{padding:20px}
+.team-info h4{font-size:16px;font-weight:700;color:var(--white)}
+.team-info p{font-size:12px;color:var(--gold);margin:3px 0 8px;font-weight:600}
+.team-info small{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* ══ PROCESS ══ */
+.process-bg{background:var(--navy2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:60px;position:relative}
+.process-grid::after{content:'';position:absolute;top:42px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--amber),var(--gold),transparent);opacity:0.3}
+.process-step{text-align:center;padding:0 12px}
+.process-num{width:84px;height:84px;border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;background:var(--card);border:2px solid var(--gold);font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:800;color:var(--gold);position:relative;z-index:1;transition:background 0.3s,transform 0.3s}
+.process-step:hover .process-num{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);transform:scale(1.1)}
+.process-step h4{font-size:16px;font-weight:700;color:var(--white);margin-bottom:10px}
+.process-step p{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* ══ PRICING ══ */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.price-card{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:38px 34px;position:relative;transition:transform 0.3s}
+.price-card.best{background:linear-gradient(160deg,rgba(232,160,32,0.1),var(--card) 50%);border-color:var(--gold);transform:scale(1.05)}
+.price-card:hover{transform:translateY(-6px)}
+.price-card.best:hover{transform:scale(1.05) translateY(-6px)}
+.price-crown{position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);font-size:11px;font-weight:800;letter-spacing:0.08em;padding:5px 20px;border-radius:100px;white-space:nowrap}
+.price-tier{font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold)}
+.price-amount{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:800;color:var(--white);margin:12px 0 4px;line-height:1}
+.price-amount sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--muted);font-weight:400}
+.price-desc{font-size:13px;color:var(--muted);margin-bottom:28px;line-height:1.6}
+.price-list{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:11px}
+.price-list li{font-size:13.5px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:10px}
+.price-list li::before{content:'✓';color:var(--emerald);font-weight:800;font-size:12px;flex-shrink:0}
+.btn-price{width:100%;padding:14px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.2s}
+.btn-price-outline{background:transparent;border:1.5px solid var(--border);color:var(--white)}
+.btn-price-outline:hover{border-color:var(--gold);color:var(--gold)}
+.btn-price-solid{background:linear-gradient(135deg,var(--gold),var(--amber));border:none;color:var(--navy);box-shadow:0 6px 24px rgba(232,160,32,0.35)}
+.btn-price-solid:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(232,160,32,0.5)}
+
+/* ══ TESTIMONIALS ══ */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.testi-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:30px;transition:transform 0.3s,border-color 0.3s}
+.testi-card:hover{transform:translateY(-5px);border-color:var(--border)}
+.quote-icon{font-size:36px;color:var(--gold);opacity:0.4;margin-bottom:14px;line-height:1;font-family:Georgia,serif}
+.testi-text{font-size:14px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:22px;font-style:italic;font-weight:300}
+.testi-author{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--border2)}
+.testi-av{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.testi-av-placeholder{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--amber));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--navy);flex-shrink:0}
+.testi-name{font-size:14px;font-weight:700;color:var(--white)}
+.testi-role{font-size:12px;color:var(--gold);margin-top:2px}
+.stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:14px}
+
+/* ══ GALLERY / PORTFOLIO ══ */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:16px;margin-top:60px}
+.gallery-item{border-radius:14px;overflow:hidden;cursor:pointer;position:relative}
+.gallery-item:first-child{grid-column:1/3;grid-row:1/2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s;min-height:220px}
+.gallery-item:hover img{transform:scale(1.07)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,15,28,0.85) 0%,transparent 60%);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:20px}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay span{font-size:13px;font-weight:700;color:var(--white)}
+
+/* ══ CONTACT FORM ══ */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+.contact-info{padding-top:10px}
+.contact-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px}
+.contact-icon{width:46px;height:46px;border-radius:12px;background:rgba(232,160,32,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.contact-item h5{font-size:13px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.contact-item p{font-size:14px;color:rgba(255,255,255,0.75);line-height:1.55}
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f-input{
+  width:100%;padding:14px 18px;
+  background:rgba(255,255,255,0.04);
+  border:1.5px solid var(--border2);border-radius:10px;
+  color:var(--white);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;
+  outline:none;transition:border-color 0.2s;margin-bottom:14px;
+}
+.f-input:focus{border-color:var(--gold)}
+.f-input::placeholder{color:var(--muted)}
+select.f-input option{background:var(--navy)}
+textarea.f-input{resize:vertical;min-height:110px}
+.btn-submit{
+  width:100%;padding:16px;border-radius:10px;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  color:var(--navy);font-weight:800;font-size:15px;
+  border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;
+  box-shadow:0 6px 28px rgba(232,160,32,0.4);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(232,160,32,0.55)}
+
+/* ══ NEWSLETTER ══ */
+.nl-wrap{
+  margin:0 56px;
+  background:linear-gradient(120deg,var(--slate),var(--navy3));
+  border:1px solid var(--border);border-radius:24px;
+  padding:70px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+  overflow:hidden;position:relative;
+}
+.nl-wrap::before{content:'';position:absolute;right:-100px;top:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,160,32,0.1),transparent 70%);pointer-events:none}
+.nl-form{display:flex;gap:12px}
+.nl-input{flex:1;padding:14px 20px;background:rgba(255,255,255,0.06);border:1.5px solid var(--border);border-radius:10px;color:var(--white);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}
+.nl-input:focus{border-color:var(--gold)}
+.nl-btn{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);font-weight:800;font-size:14px;padding:14px 28px;border-radius:10px;border:none;cursor:pointer;white-space:nowrap;transition:transform 0.2s}
+.nl-btn:hover{transform:translateY(-2px)}
+
+/* ══ FOOTER ══ */
+footer{background:var(--navy2);border-top:1px solid var(--border);padding:80px 56px 40px}
+.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:56px;margin-bottom:56px}
+.footer-col h6{font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col ul li button{background:transparent;border:none;cursor:pointer;color:var(--muted);font-size:14px;font-family:'Plus Jakarta Sans',sans-serif;padding:0;text-align:left;transition:color 0.2s}
+.footer-col ul li button:hover{color:var(--gold)}
+.footer-desc{font-size:13.5px;color:var(--muted);line-height:1.8;margin:16px 0 26px;max-width:300px;font-weight:300}
+.f-socials{display:flex;gap:10px}
+.f-social{width:38px;height:38px;border-radius:9px;border:1px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;color:var(--muted);transition:border-color 0.2s,color 0.2s;text-decoration:none}
+.f-social:hover{border-color:var(--gold);color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--border2);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:13px;color:var(--muted)}
+.footer-links{display:flex;gap:22px}
+.footer-links button{background:transparent;border:none;cursor:pointer;color:var(--muted);font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;transition:color 0.2s}
+.footer-links button:hover{color:var(--gold)}
+
+/* ══ FLOATING WIDGETS ══ */
+.wa-float{
+  position:fixed;bottom:100px;right:28px;z-index:400;
+  width:58px;height:58px;border-radius:50%;background:#25D366;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 28px rgba(37,211,102,0.45);cursor:pointer;
+  transition:transform 0.2s;text-decoration:none;
+}
+.wa-float:hover{transform:scale(1.12)}
+.wa-float svg{width:28px;height:28px;fill:white}
+.back-top{
+  position:fixed;bottom:28px;right:28px;z-index:400;
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;font-size:18px;color:var(--navy);
+  box-shadow:0 6px 20px rgba(232,160,32,0.35);transition:transform 0.2s,opacity 0.3s;
+  opacity:0;pointer-events:none;
+}
+.back-top.show{opacity:1;pointer-events:all}
+.back-top:hover{transform:translateY(-3px)}
+
+/* ══ AI CHAT ══ */
+.ai-chat-wrap{position:fixed;bottom:28px;left:28px;z-index:400}
+.ai-chat-btn{
+  width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;font-size:24px;
+  box-shadow:0 8px 28px rgba(232,160,32,0.4);
+  transition:transform 0.2s;
+}
+.ai-chat-btn:hover{transform:scale(1.1)}
+.ai-panel{
+  position:absolute;bottom:72px;left:0;
+  width:330px;background:var(--card);
+  border:1px solid var(--border);border-radius:18px;
+  overflow:hidden;box-shadow:var(--sh);
+  display:none;flex-direction:column;
+}
+.ai-panel.open{display:flex;animation:slideUp 0.3s ease both}
+.ai-head{
+  padding:16px 20px;
+  background:linear-gradient(135deg,var(--slate),var(--navy3));
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.ai-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--amber));display:flex;align-items:center;justify-content:center;font-size:17px}
+.ai-head-info h5{font-size:14px;font-weight:700;color:var(--white)}
+.ai-head-info p{font-size:11px;color:var(--emerald);margin-top:1px}
+.ai-close{margin-left:auto;background:transparent;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1}
+.ai-msgs{flex:1;max-height:250px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ai-msg{max-width:88%}
+.ai-msg.b{align-self:flex-start}
+.ai-msg.u{align-self:flex-end}
+.ai-bubble{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.55}
+.ai-msg.b .ai-bubble{background:rgba(255,255,255,0.07);color:var(--white);border-bottom-left-radius:4px}
+.ai-msg.u .ai-bubble{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);font-weight:600;border-bottom-right-radius:4px}
+.typing{display:flex;gap:5px;align-items:center;padding:10px 14px}
+.td{width:7px;height:7px;background:var(--muted);border-radius:50%;animation:td 1s infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ai-input-row{padding:12px 16px;border-top:1px solid var(--border2);display:flex;gap:10px}
+.ai-inp{flex:1;background:rgba(255,255,255,0.05);border:1.5px solid var(--border2);border-radius:8px;padding:9px 12px;color:var(--white);font-size:13px;font-family:'Plus Jakarta Sans',sans-serif;outline:none}
+.ai-inp:focus{border-color:var(--gold)}
+.ai-send{background:linear-gradient(135deg,var(--gold),var(--amber));border:none;border-radius:8px;padding:9px 14px;color:var(--navy);font-weight:800;cursor:pointer;font-size:15px}
+
+/* ══ COOKIE ══ */
+.cookie{
+  position:fixed;bottom:0;left:0;right:0;z-index:600;
+  background:var(--navy3);border-top:1px solid var(--border);
+  padding:18px 56px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  animation:slideUp 0.4s ease both;
+}
+.cookie p{font-size:13px;color:var(--muted);max-width:660px}
+.cookie p a{color:var(--gold);text-decoration:none}
+.c-btns{display:flex;gap:12px;flex-shrink:0}
+.c-acc{background:linear-gradient(135deg,var(--gold),var(--amber));color:var(--navy);font-weight:800;font-size:13px;padding:9px 22px;border-radius:8px;border:none;cursor:pointer}
+.c-dec{color:var(--muted);background:transparent;font-size:13px;border:1px solid var(--border2);padding:9px 22px;border-radius:8px;cursor:pointer}
+
+/* ══ INNER PAGES ══ */
+.page-hero{
+  padding:140px 56px 80px;
+  background:linear-gradient(160deg,var(--navy2) 0%,var(--navy) 100%);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.page-hero::after{content:'';position:absolute;top:0;right:0;width:60%;height:100%;background:radial-gradient(ellipse at 70% 50%,rgba(232,160,32,0.07),transparent 70%);pointer-events:none}
+.page-hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(40px,5vw,68px);font-weight:800;line-height:1.05;margin-bottom:18px;animation:slideUp 0.7s ease both}
+.page-hero p{font-size:16px;color:var(--muted);max-width:580px;line-height:1.75;font-weight:300;animation:slideUp 0.7s 0.1s ease both}
+.breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:12px;color:var(--muted);animation:slideUp 0.7s ease both}
+.breadcrumb button{background:transparent;border:none;cursor:pointer;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;padding:0;transition:color 0.2s}
+.breadcrumb button:hover{color:var(--gold)}
+.breadcrumb span{color:var(--gold)}
+
+/* ══ SERVICE DETAIL PAGE ══ */
+.srv-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;margin-top:60px}
+.srv-detail-img{width:100%;height:450px;object-fit:cover;border-radius:20px;box-shadow:var(--sh)}
+.feature-list{list-style:none;margin:24px 0;display:flex;flex-direction:column;gap:14px}
+.feature-list li{display:flex;align-items:center;gap:14px;font-size:14.5px;color:rgba(255,255,255,0.8);padding:14px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid var(--border2)}
+.feature-list li span:first-child{font-size:20px;flex-shrink:0}
+
+/* ══ BLOG ══ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+.blog-card{background:var(--card);border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s}
+.blog-card:hover{transform:translateY(-6px);box-shadow:var(--sh)}
+.blog-img{width:100%;height:200px;object-fit:cover;display:block;transition:transform 0.5s}
+.blog-card:hover .blog-img{transform:scale(1.05)}
+.blog-body{padding:24px}
+.blog-cat{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.blog-body h3{font-size:17px;font-weight:700;color:var(--white);margin-bottom:10px;line-height:1.4}
+.blog-body p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:18px}
+.blog-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+/* ══ FAQ PAGE ══ */
+.faq-wrap{max-width:760px;margin:0 auto}
+.faq-cat{margin-bottom:48px}
+.faq-cat-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--gold);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.faq-item{border-bottom:1px solid var(--border2);overflow:hidden}
+.faq-btn{width:100%;background:transparent;border:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;align-items:center;text-align:left;color:var(--white);font-size:15px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;gap:16px}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:rgba(232,160,32,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;flex-shrink:0;transition:transform 0.3s,background 0.3s}
+.faq-btn.open .faq-icon{transform:rotate(45deg);background:rgba(232,160,32,0.2)}
+.faq-ans{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.faq-ans p{font-size:14px;color:var(--muted);line-height:1.8;padding-bottom:22px;font-weight:300}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1100px){
+  nav{padding:14px 28px}
+  nav.scrolled{padding:10px 28px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:70px 28px}
+  .hero{padding:100px 28px 60px}
+  .hero-stats{display:none}
+  .srv-grid,.pricing-grid,.testi-grid,.blog-grid{grid-template-columns:1fr 1fr}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .about-grid,.contact-grid,.srv-detail-grid,.nl-wrap{grid-template-columns:1fr;gap:40px}
+  .about-imgs{height:340px}
+  .about-img-main{width:72%;height:300px}
+  .about-img-inset{width:50%;height:200px}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .stat-cell{border-bottom:1px solid var(--border2)}
+  .process-grid{grid-template-columns:1fr 1fr}
+  .process-grid::after{display:none}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item:first-child{grid-column:1/2}
+  .footer-top{grid-template-columns:1fr 1fr;gap:36px}
+  .nl-wrap{margin:0 28px;padding:44px 32px}
+  .cookie{padding:16px 28px}
+}
+@media(max-width:650px){
+  .srv-grid,.pricing-grid,.testi-grid,.blog-grid,.team-grid,.gallery-grid,.process-grid{grid-template-columns:1fr}
+  .price-card.best{transform:none}
+  .hero h1{font-size:42px}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+  .footer-top{grid-template-columns:1fr}
+  .nl-form{flex-direction:column}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .cookie{flex-direction:column;align-items:flex-start}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-mark">R</div>
+    <div class="nav-name">Roviin Business Solutions<small>Positioning Businesses For Success</small></div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><button onclick="showPage('home')" id="nl-home" class="active">Home</button></li>
+    <li><button onclick="showPage('about')" id="nl-about">About</button></li>
+    <li><button onclick="showPage('services')" id="nl-services">Services</button></li>
+    <li><button onclick="showPage('portfolio')" id="nl-portfolio">Portfolio</button></li>
+    <li><button onclick="showPage('blog')" id="nl-blog">Blog</button></li>
+    <li><button onclick="showPage('pricing')" id="nl-pricing">Pricing</button></li>
+    <li><button onclick="showPage('faq')" id="nl-faq">FAQ</button></li>
+    <li><button onclick="showPage('contact')" id="nl-contact">Contact</button></li>
+  </ul>
+  <button class="nav-cta-btn" onclick="showPage('contact')">Free Consultation →</button>
+  <button class="hamburger" id="ham" onclick="toggleMobile()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="showPage('home');closeMobile()">🏠 Home</button>
+  <button onclick="showPage('about');closeMobile()">👥 About Us</button>
+  <button onclick="showPage('services');closeMobile()">⚙️ Services</button>
+  <button onclick="showPage('portfolio');closeMobile()">🖼 Portfolio</button>
+  <button onclick="showPage('blog');closeMobile()">📰 Blog</button>
+  <button onclick="showPage('pricing');closeMobile()">💰 Pricing</button>
+  <button onclick="showPage('faq');closeMobile()">❓ FAQ</button>
+  <button onclick="showPage('contact');closeMobile()">📞 Contact</button>
+</div>
+
+<!-- ═══════════════════ PAGE: HOME ═══════════════════ -->
+<div id="page-home" class="page active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-pill"><span class="pill-dot"></span>🇿🇲 Zambia's #1 Business Growth Partner</div>
+      <h1>We Build Businesses<br/>That <span class="gold">Dominate</span><br/>Their Markets</h1>
+      <p>From brand creation to compliance, technology to financial strategy — Roviin Business Solutions delivers everything your Zambian business needs to grow boldly and lead confidently.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-pri" onclick="showPage('contact')">📋 Book Free Consultation</button>
+        <button class="btn-hero-sec" onclick="showPage('services')">Explore Services ↓</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat-card"><div class="hero-stat-num" id="h1">0</div><div class="hero-stat-label">Businesses Served</div></div>
+      <div class="hero-stat-card"><div class="hero-stat-num" id="h2">0</div><div class="hero-stat-label">% Satisfaction Rate</div></div>
+      <div class="hero-stat-card"><div class="hero-stat-num" id="h3">0</div><div class="hero-stat-label">Projects Done</div></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">Business Advisory <span>✦</span></span>
+      <span class="ticker-item">Brand Identity <span>✦</span></span>
+      <span class="ticker-item">Tech Solutions <span>✦</span></span>
+      <span class="ticker-item">PACRA Registration <span>✦</span></span>
+      <span class="ticker-item">Capacity Building <span>✦</span></span>
+      <span class="ticker-item">Financial Fuel <span>✦</span></span>
+      <span class="ticker-item">Lusaka · Solwezi · Zambia <span>✦</span></span>
+      <span class="ticker-item">Business Advisory <span>✦</span></span>
+      <span class="ticker-item">Brand Identity <span>✦</span></span>
+      <span class="ticker-item">Tech Solutions <span>✦</span></span>
+      <span class="ticker-item">PACRA Registration <span>✦</span></span>
+      <span class="ticker-item">Capacity Building <span>✦</span></span>
+      <span class="ticker-item">Financial Fuel <span>✦</span></span>
+      <span class="ticker-item">Lusaka · Solwezi · Zambia <span>✦</span></span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-cell"><div class="stat-n"><span class="cnt" data-t="200">0</span>+</div><div class="stat-l">Businesses Served</div></div>
+    <div class="stat-cell"><div class="stat-n"><span class="cnt" data-t="94">0</span>%</div><div class="stat-l">Client Satisfaction</div></div>
+    <div class="stat-cell"><div class="stat-n"><span class="cnt" data-t="450">0</span>+</div><div class="stat-l">Projects Completed</div></div>
+    <div class="stat-cell"><div class="stat-n"><span class="cnt" data-t="5">0</span></div><div class="stat-l">Years of Excellence</div></div>
+  </div>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services-section" style="background:var(--navy2)">
+    <div class="sec-label">What We Do</div>
+    <h2 class="sec-title">Comprehensive <span class="hi">Business Solutions</span></h2>
+    <p class="sec-sub">Everything your business needs under one roof — from launch to scale, strategy to compliance.</p>
+    <div class="srv-grid">
+      <div class="srv-card" onclick="showPage('services')">
+        <img class="srv-img" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Business Advisory" loading="lazy"/>
+        <div class="srv-icon-wrap">💡</div>
+        <h3>Business Advisory</h3>
+        <p>Strategic guidance to build resilient business models, navigate challenges, and seize real growth opportunities in the Zambian market.</p>
+        <span class="srv-link">Learn More →</span>
+      </div>
+      <div class="srv-card" onclick="showPage('services')">
+        <img class="srv-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Branding" loading="lazy"/>
+        <div class="srv-icon-wrap">🎨</div>
+        <h3>Branding & Identity</h3>
+        <p>From logo to brand guidelines — we craft identities that command attention, build trust, and create lasting market authority.</p>
+        <span class="srv-link">Learn More →</span>
+      </div>
+      <div class="srv-card" onclick="showPage('services')">
+        <img class="srv-img" src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=600&q=80" alt="Tech Solutions" loading="lazy"/>
+        <div class="srv-icon-wrap">⚙️</div>
+        <h3>Tech Solutions</h3>
+        <p>Custom websites, software, automation, and digital systems that modernize your operations and drive efficiency at scale.</p>
+        <span class="srv-link">Learn More →</span>
+      </div>
+      <div class="srv-card" onclick="showPage('services')">
+        <img class="srv-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80" alt="Compliance" loading="lazy"/>
+        <div class="srv-icon-wrap">📋</div>
+        <h3>Licenses & Compliance</h3>
+        <p>PACRA, ZEMA, council licenses — we handle all regulatory paperwork so you stay fully legal and focused on growth.</p>
+        <span class="srv-link">Learn More →</span>
+      </div>
+      <div class="srv-card" onclick="showPage('services')">
+        <img class="srv-img" src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=600&q=80" alt="Training" loading="lazy"/>
+        <div class="srv-icon-wrap">🎓</div>
+        <h3>Capacity Building</h3>
+        <p>Workshops, training programs, and leadership development that upskill your team and fuel organizational transformation.</p>
+        <span class="srv-link">Learn More →</span>
+      </div>
+      <div class="srv-card" onclick="showPage('services')">
+        <img class="srv-img" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="Finance" loading="lazy"/>
+        <div class="srv-icon-wrap">💰</div>
+        <h3>Financial Fuel</h3>
+        <p>Business planning, funding facilitation, financial modeling, and investor-readiness to power your next growth phase.</p>
+        <span class="srv-link">Learn More →</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px">
+      <button class="btn-hero-pri" onclick="showPage('services')">View All Services →</button>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW -->
+  <section>
+    <div class="about-grid">
+      <div class="about-imgs">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=800&q=80" alt="African Business Team" loading="lazy"/>
+        <img class="about-img-inset" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="Business Meeting Africa" loading="lazy"/>
+        <div class="about-badge"><b>5+</b>Years<br/>of Excellence</div>
+      </div>
+      <div>
+        <div class="sec-label">Who We Are</div>
+        <h2 class="sec-title">Built for <span class="hi">African</span><br/>Business Excellence</h2>
+        <p class="sec-sub">Roviin Business Solutions is Zambia's premier end-to-end business growth partner. We combine strategy, creativity, technology, and compliance expertise to position businesses for lasting success.</p>
+        <ul class="about-checks">
+          <li><span class="check-icon">✓</span>Zambia-based team with deep knowledge of local markets and regulations</li>
+          <li><span class="check-icon">✓</span>End-to-end solutions from startup registration to enterprise transformation</li>
+          <li><span class="check-icon">✓</span>200+ businesses served across Zambia with proven, measurable results</li>
+          <li><span class="check-icon">✓</span>Trusted by entrepreneurs, SMEs, and industry leaders nationwide</li>
+        </ul>
+        <button class="btn-hero-pri" onclick="showPage('about')">Our Full Story →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-bg">
+    <div style="text-align:center">
+      <div class="sec-label">How It Works</div>
+      <h2 class="sec-title" style="text-align:center">From Conversation to <span class="hi">Transformation</span></h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-step"><div class="process-num">01</div><h4>Free Consultation</h4><p>Tell us about your business. We listen, assess, and diagnose with zero obligation.</p></div>
+      <div class="process-step"><div class="process-num">02</div><h4>Custom Proposal</h4><p>Within 48 hours you receive a tailored plan with clear timelines and transparent pricing.</p></div>
+      <div class="process-step"><div class="process-num">03</div><h4>Expert Execution</h4><p>Our dedicated team gets to work. You stay informed with regular progress updates.</p></div>
+      <div class="process-step"><div class="process-num">04</div><h4>Growth & Support</h4><p>After delivery we don't disappear. Ongoing support ensures your results stick long-term.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:48px"><button class="btn-hero-pri" onclick="showPage('contact')">Start Today — It's Free</button></div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div style="text-align:center">
+      <div class="sec-label">Client Stories</div>
+      <h2 class="sec-title" style="text-align:center">Businesses We've <span class="hi">Transformed</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote-icon">"</div>
+        <p class="testi-text">Roviin handled our PACRA registration and complete brand identity in under two weeks. Professional, fast, and genuinely invested in our success. Truly the best in Zambia.</p>
+        <div class="testi-author">
+          <img class="testi-av" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80" alt="Client"/>
+          <div><div class="testi-name">Chanda Mwansa</div><div class="testi-role">CEO, AgriLink Zambia · Lusaka</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote-icon">"</div>
+        <p class="testi-text">Our website and business plan opened doors to funding we never imagined possible. The ROI from working with Roviin has been absolutely phenomenal for our small business.</p>
+        <div class="testi-author">
+          <img class="testi-av" src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=100&q=80" alt="Client"/>
+          <div><div class="testi-name">Natasha Kalumba</div><div class="testi-role">Founder, NKay Designs · Solwezi</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <div class="quote-icon">"</div>
+        <p class="testi-text">Their capacity building workshop transformed how our management team thinks. Practical, no-nonsense, and built specifically for the Zambian market reality.</p>
+        <div class="testi-author">
+          <img class="testi-av" src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=100&q=80" alt="Client"/>
+          <div><div class="testi-name">Patrick Mutale</div><div class="testi-role">Director, Copper Ridge Mining · Copperbelt</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section style="padding:40px 0 100px">
+    <div class="nl-wrap">
+      <div>
+        <div class="sec-label">Stay Informed</div>
+        <h2 class="sec-title" style="font-size:38px">Free Business <span class="hi">Insights</span></h2>
+        <p style="color:var(--muted);font-size:14px;line-height:1.7;font-weight:300">Monthly strategies, compliance updates, and growth tips for Zambian businesses — delivered free to your inbox every month.</p>
+      </div>
+      <div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:18px">Join 1,200+ Zambian business owners already subscribed.</p>
+        <div class="nl-form">
+          <input class="nl-input" type="email" placeholder="Your email address"/>
+          <button class="nl-btn" onclick="this.textContent='✅ Subscribed!'">Subscribe →</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin-top:12px">No spam. Unsubscribe anytime. 100% free.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PAGE: ABOUT ═══════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><button onclick="showPage('home')">Home</button> › <span>About Us</span></div>
+    <h1>About <span class="gold">Roviin</span><br/>Business Solutions</h1>
+    <p>We are Zambia's premier end-to-end business growth partner — built from the ground up to serve African entrepreneurs and enterprises with world-class solutions.</p>
+  </div>
+  <section>
+    <div class="about-grid">
+      <div class="about-imgs">
+        <img class="about-img-main" src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=800&q=80" alt="Roviin Team" loading="lazy"/>
+        <img class="about-img-inset" src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=600&q=80" alt="Office" loading="lazy"/>
+        <div class="about-badge"><b>5+</b>Years<br/>Trusted</div>
+      </div>
+      <div>
+        <div class="sec-label">Our Story</div>
+        <h2 class="sec-title">Zambia-Born. <span class="hi">Africa-Focused.</span></h2>
+        <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:20px;font-weight:300">Roviin Business Solutions was founded with one powerful conviction: that Zambian businesses deserve the same level of professional support that large corporations in developed markets take for granted.</p>
+        <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:28px;font-weight:300">From our offices in Lusaka and Solwezi, we have helped over 200 businesses — from first-time entrepreneurs to established enterprises — register, brand, grow, and lead their industries.</p>
+        <ul class="about-checks">
+          <li><span class="check-icon">✓</span>Founded by entrepreneurs who understand the Zambian market deeply</li>
+          <li><span class="check-icon">✓</span>Multi-disciplinary team spanning strategy, design, tech, and compliance</li>
+          <li><span class="check-icon">✓</span>Offices in Lusaka and Solwezi — serving clients across all provinces</li>
+          <li><span class="check-icon">✓</span>94% client satisfaction rate across 5+ years of operations</li>
+          <li><span class="check-icon">✓</span>Part of The Roviin Group, a diversified African business conglomerate</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--navy2);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="sec-label">The People</div>
+      <h2 class="sec-title">Meet Our <span class="hi">Expert Team</span></h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1506277886164-e25aa3f4ef7f?w=400&q=80" alt="Team Member" loading="lazy"/>
+        <div class="team-info"><h4>Roviin Director</h4><p>Chief Executive Officer</p><small>Visionary leader driving Roviin's mission to empower Zambian businesses at every stage of growth.</small></div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80" alt="Team Member" loading="lazy"/>
+        <div class="team-info"><h4>Head of Strategy</h4><p>Business Advisory Lead</p><small>Expert in business modeling, market entry, and strategic planning for SMEs across Zambia.</small></div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80" alt="Team Member" loading="lazy"/>
+        <div class="team-info"><h4>Creative Director</h4><p>Branding & Design Lead</p><small>Award-winning designer crafting brand identities that capture attention and build lasting authority.</small></div>
+      </div>
+      <div class="team-card">
+        <img class="team-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" alt="Team Member" loading="lazy"/>
+        <div class="team-info"><h4>Tech Lead</h4><p>Digital Solutions Director</p><small>Full-stack developer and systems architect building the digital backbone of our clients' businesses.</small></div>
+      </div>
+    </div>
+  </section>
+  <section style="text-align:center">
+    <div class="sec-label">Our Values</div>
+    <h2 class="sec-title">What Drives <span class="hi">Everything We Do</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px;max-width:900px;margin-left:auto;margin-right:auto">
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:32px;text-align:center">
+        <div style="font-size:36px;margin-bottom:14px">🦁</div>
+        <h4 style="font-size:17px;font-weight:700;margin-bottom:10px">Bold Excellence</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65">We never settle for average. Every deliverable meets the highest standard of quality and professionalism.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:32px;text-align:center">
+        <div style="font-size:36px;margin-bottom:14px">🤝</div>
+        <h4 style="font-size:17px;font-weight:700;margin-bottom:10px">Genuine Partnership</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65">Your success is our success. We invest ourselves fully in every client relationship we build.</p>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:32px;text-align:center">
+        <div style="font-size:36px;margin-bottom:14px">🌍</div>
+        <h4 style="font-size:17px;font-weight:700;margin-bottom:10px">African Pride</h4>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65">Built for Africa, by Africans. We celebrate and leverage everything unique about doing business here.</p>
+      </div>
+    </div>
+    <div style="margin-top:48px"><button class="btn-hero-pri" onclick="showPage('contact')">Work With Our Team →</button></div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PAGE: SERVICES ═══════════════════ -->
+<div id="page-services" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><button onclick="showPage('home')">Home</button> › <span>Services</span></div>
+    <h1>Our <span class="gold">Services</span></h1>
+    <p>Comprehensive, integrated business solutions designed specifically for Zambian businesses at every stage of their journey.</p>
+  </div>
+  <section>
+    <div style="display:flex;flex-direction:column;gap:80px">
+      <div class="srv-detail-grid">
+        <img class="srv-detail-img" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" alt="Business Advisory" loading="lazy"/>
+        <div>
+          <div class="sec-label">Service 01</div>
+          <h2 class="sec-title" style="font-size:42px">Business <span class="hi">Advisory</span></h2>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:24px;font-weight:300">Our Business Advisory service provides strategic guidance that cuts through noise. We help you build resilient business models, navigate market challenges, identify opportunities, and create actionable growth plans tailored to the Zambian and regional markets.</p>
+          <ul class="feature-list">
+            <li><span>📊</span> Business model design and stress-testing</li>
+            <li><span>🗺️</span> Market entry and expansion strategies</li>
+            <li><span>📈</span> Revenue optimization and scaling plans</li>
+            <li><span>🔍</span> Competitive analysis and positioning</li>
+          </ul>
+          <button class="btn-hero-pri" onclick="showPage('contact')">Get Advisory Support →</button>
+        </div>
+      </div>
+      <div class="srv-detail-grid" style="direction:rtl">
+        <img class="srv-detail-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Branding" loading="lazy" style="direction:ltr"/>
+        <div style="direction:ltr">
+          <div class="sec-label">Service 02</div>
+          <h2 class="sec-title" style="font-size:42px">Branding & <span class="hi">Identity</span></h2>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:24px;font-weight:300">Your brand is your most powerful business asset. We design complete brand identities that command attention, build instant trust, and create lasting authority in your market — from logo to full brand system.</p>
+          <ul class="feature-list">
+            <li><span>🎨</span> Logo design and brand identity system</li>
+            <li><span>📖</span> Brand guidelines and style manual</li>
+            <li><span>📱</span> Social media branding and templates</li>
+            <li><span>🖨️</span> Print collateral and marketing materials</li>
+          </ul>
+          <button class="btn-hero-pri" onclick="showPage('contact')">Brand Your Business →</button>
+        </div>
+      </div>
+      <div class="srv-detail-grid">
+        <img class="srv-detail-img" src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=800&q=80" alt="Tech Solutions" loading="lazy"/>
+        <div>
+          <div class="sec-label">Service 03</div>
+          <h2 class="sec-title" style="font-size:42px">Tech <span class="hi">Solutions</span></h2>
+          <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:24px;font-weight:300">We build digital infrastructure that modernizes your business operations, improves efficiency, and creates competitive advantage. From websites to custom software, we deliver technology that actually works for African businesses.</p>
+          <ul class="feature-list">
+            <li><span>🌐</span> Professional websites and e-commerce stores</li>
+            <li><span>⚙️</span> Custom software and business applications</li>
+            <li><span>🤖</span> Process automation and AI integration</li>
+            <li><span>📊</span> Dashboards and business intelligence systems</li>
+          </ul>
+          <button class="btn-hero-pri" onclick="showPage('contact')">Modernize Your Business →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section style="background:var(--navy2);border-top:1px solid var(--border2)">
+    <div style="text-align:center">
+      <div class="sec-label">More Services</div>
+      <h2 class="sec-title" style="text-align:center">Additional <span class="hi">Expertise</span></h2>
+    </div>
+    <div class="srv-grid" style="margin-top:50px">
+      <div class="srv-card" onclick="showPage('contact')">
+        <div class="srv-icon-wrap">📋</div>
+        <h3>Licenses & Compliance</h3>
+        <p>PACRA, ZEMA, council licenses — complete regulatory compliance management so your business stays fully legal and protected.</p>
+        <span class="srv-link">Get Compliant →</span>
+      </div>
+      <div class="srv-card" onclick="showPage('contact')">
+        <div class="srv-icon-wrap">🎓</div>
+        <h3>Capacity Building</h3>
+        <p>Transformative workshops, training programs, and leadership development that upskill your team for high performance.</p>
+        <span class="srv-link">Train Your Team →</span>
+      </div>
+      <div class="srv-card" onclick="showPage('contact')">
+        <div class="srv-icon-wrap">💰</div>
+        <h3>Financial Fuel</h3>
+        <p>Business plans, financial models, pitch decks, and funding facilitation to attract the capital your business needs.</p>
+        <span class="srv-link">Get Funded →</span>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:48px"><button class="btn-hero-pri" onclick="showPage('pricing')">View Pricing →</button></div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PAGE: PORTFOLIO ═══════════════════ -->
+<div id="page-portfolio" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><button onclick="showPage('home')">Home</button> › <span>Portfolio</span></div>
+    <h1>Our <span class="gold">Portfolio</span></h1>
+    <p>A showcase of transformations we've delivered for Zambian businesses across industries and sectors.</p>
+  </div>
+  <section>
+    <div class="sec-label">Our Work</div>
+    <h2 class="sec-title">Results That <span class="hi">Speak</span></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=900&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>AgriLink Zambia — Brand Identity</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>Copper Ridge — Business Strategy</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>NKay Designs — Full Rebrand</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1573496799652-408c2ac9fe98?w=600&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>StartUp Hub — Tech Platform</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>Lusaka Retail Co — E-Commerce</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>Zambia Logistics — Compliance</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>Professional Services — Branding</span></div></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=600&q=80" alt="Project" loading="lazy"/><div class="gallery-overlay"><span>Corporate Training Program</span></div></div>
+    </div>
+  </section>
+  <section style="background:var(--navy2);border-top:1px solid var(--border2)">
+    <div class="stats-row" style="background:transparent;border:none">
+      <div class="stat-cell"><div class="stat-n">200+</div><div class="stat-l">Businesses Served</div></div>
+      <div class="stat-cell"><div class="stat-n">94%</div><div class="stat-l">Client Satisfaction</div></div>
+      <div class="stat-cell"><div class="stat-n">450+</div><div class="stat-l">Projects Done</div></div>
+      <div class="stat-cell"><div class="stat-n">K50M+</div><div class="stat-l">Revenue Generated for Clients</div></div>
+    </div>
+    <div style="text-align:center;padding-top:40px"><button class="btn-hero-pri" onclick="showPage('contact')">Start Your Project →</button></div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PAGE: BLOG ═══════════════════ -->
+<div id="page-blog" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><button onclick="showPage('home')">Home</button> › <span>Blog & Insights</span></div>
+    <h1>Business <span class="gold">Insights</span></h1>
+    <p>Practical strategies, compliance updates, and growth tips for Zambian business owners — written by our expert team.</p>
+  </div>
+  <section>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=600&q=80" alt="Blog" loading="lazy"/>
+        <div class="blog-body">
+          <div class="blog-cat">Business Strategy</div>
+          <h3>5 Growth Strategies Every Zambian SME Must Know in 2026</h3>
+          <p>Discover the most effective, market-proven strategies that are helping small businesses in Zambia scale rapidly despite economic headwinds.</p>
+          <div class="blog-meta"><span>March 10, 2026</span><span style="color:var(--gold);font-weight:600">Read More →</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&q=80" alt="Blog" loading="lazy"/>
+        <div class="blog-body">
+          <div class="blog-cat">Compliance</div>
+          <h3>The Complete PACRA Registration Guide for Zambia 2026</h3>
+          <p>A step-by-step breakdown of what you need to legally register your business in Zambia — costs, timelines, and common mistakes to avoid.</p>
+          <div class="blog-meta"><span>Feb 28, 2026</span><span style="color:var(--gold);font-weight:600">Read More →</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Blog" loading="lazy"/>
+        <div class="blog-body">
+          <div class="blog-cat">Branding</div>
+          <h3>Why Your Brand is Costing You Customers (And How to Fix It)</h3>
+          <p>Most Zambian businesses underinvest in branding and pay the price in lost sales. Here's how to build a brand that converts strangers into loyal customers.</p>
+          <div class="blog-meta"><span>Feb 15, 2026</span><span style="color:var(--gold);font-weight:600">Read More →</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80" alt="Blog" loading="lazy"/>
+        <div class="blog-body">
+          <div class="blog-cat">Technology</div>
+          <h3>How AI is Transforming Small Business in Africa Right Now</h3>
+          <p>AI tools are no longer just for multinationals. We break down exactly how Zambian businesses can leverage AI today to cut costs and grow faster.</p>
+          <div class="blog-meta"><span>Jan 30, 2026</span><span style="color:var(--gold);font-weight:600">Read More →</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=600&q=80" alt="Blog" loading="lazy"/>
+        <div class="blog-body">
+          <div class="blog-cat">Finance</div>
+          <h3>Securing Business Funding in Zambia: A Complete 2026 Guide</h3>
+          <p>From DBZ loans to angel investment — a comprehensive guide to every funding source available to Zambian businesses right now.</p>
+          <div class="blog-meta"><span>Jan 18, 2026</span><span style="color:var(--gold);font-weight:600">Read More →</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img class="blog-img" src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=600&q=80" alt="Blog" loading="lazy"/>
+        <div class="blog-body">
+          <div class="blog-cat">Leadership</div>
+          <h3>Building High-Performance Teams in Zambia's Modern Workplace</h3>
+          <p>The team is everything. Here's our practical framework for recruiting, motivating, and retaining top talent in Zambia's competitive job market.</p>
+          <div class="blog-meta"><span>Jan 5, 2026</span><span style="color:var(--gold);font-weight:600">Read More →</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PAGE: PRICING ═══════════════════ -->
+<div id="page-pricing" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><button onclick="showPage('home')">Home</button> › <span>Pricing</span></div>
+    <h1>Simple, <span class="gold">Honest Pricing</span></h1>
+    <p>No hidden fees. No surprises. Transparent packages built for Zambian businesses at every stage of growth.</p>
+  </div>
+  <section>
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="sec-label">Our Packages</div>
+      <h2 class="sec-title">Choose Your <span class="hi">Growth Plan</span></h2>
+      <p class="sec-sub" style="margin:0 auto">All packages include a free initial consultation and dedicated account support throughout delivery.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">K2,500 <sub>/ project</sub></div>
+        <p class="price-desc">Perfect for new businesses and startups getting off the ground with the essentials.</p>
+        <ul class="price-list">
+          <li>Business Registration (PACRA)</li>
+          <li>Basic Logo Design</li>
+          <li>1-Page Website</li>
+          <li>Standard Business Plan</li>
+          <li>Email Support (30 days)</li>
+        </ul>
+        <button class="btn-price btn-price-outline" onclick="showPage('contact')">Get Started</button>
+      </div>
+      <div class="price-card best">
+        <span class="price-crown">⭐ Most Popular Choice</span>
+        <div class="price-tier">Growth</div>
+        <div class="price-amount">K7,500 <sub>/ project</sub></div>
+        <p class="price-desc">For growing businesses ready to scale, strengthen their brand, and lead their market.</p>
+        <ul class="price-list">
+          <li>Full Compliance & Licensing</li>
+          <li>Complete Brand Identity System</li>
+          <li>5-Page Professional Website</li>
+          <li>Investor-Ready Business Plan</li>
+          <li>3-Month Advisory Support</li>
+          <li>Social Media Branding Kit</li>
+          <li>WhatsApp Priority Support</li>
+        </ul>
+        <button class="btn-price btn-price-solid" onclick="showPage('contact')">Start Growing Now</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-amount">Custom</div>
+        <p class="price-desc">End-to-end transformation for established businesses and industry leaders.</p>
+        <ul class="price-list">
+          <li>Full Business Transformation</li>
+          <li>Custom Tech Solutions</li>
+          <li>Multi-location Compliance</li>
+          <li>Dedicated Account Manager</li>
+          <li>Quarterly Strategy Reviews</li>
+          <li>Staff Training & Workshops</li>
+          <li>24/7 Priority Support</li>
+        </ul>
+        <button class="btn-price btn-price-outline" onclick="showPage('contact')">Request Custom Quote</button>
+      </div>
+    </div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:48px;margin-top:60px;text-align:center">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:32px;margin-bottom:14px">Not Sure Which Package?</h3>
+      <p style="color:var(--muted);font-size:15px;margin-bottom:28px">Book a free 30-minute consultation and we'll recommend the perfect package for your specific business needs and budget.</p>
+      <button class="btn-hero-pri" onclick="showPage('contact')">Book Free Consultation — No Obligation</button>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PAGE: FAQ ═══════════════════ -->
+<div id="page-faq" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><button onclick="showPage('home')">Home</button> › <span>FAQ</span></div>
+    <h1>Frequently Asked <span class="gold">Questions</span></h1>
+    <p>Everything you need to know about working with Roviin Business Solutions. Can't find your answer? Contact us directly.</p>
+  </div>
+  <section>
+    <div class="faq-wrap">
+      <div class="faq-cat">
+        <div class="faq-cat-title">Services & Scope</div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">What services does Roviin Business Solutions provide?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>We offer six core service areas: Business Advisory, Branding & Identity, Tech Solutions, Licenses & Compliance, Capacity Building, and Financial Fuel. Whether you are a first-time entrepreneur or an established enterprise, we have a tailored solution for your needs and budget.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">Do you work with startups or only established businesses?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>We work with businesses at every stage — from pre-launch startups to established companies turning over millions of kwacha. Our packages are designed to scale with you, starting with our Starter package for new businesses and our Enterprise offering for large organizations.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">Do you only serve businesses in Lusaka and Solwezi?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>No. While we have physical offices in Lusaka and Solwezi, we serve clients across all provinces of Zambia through our digital-first service model. Most of our services can be delivered remotely via phone, WhatsApp, email, and video calls.</p></div>
+        </div>
+      </div>
+      <div class="faq-cat">
+        <div class="faq-cat-title">Compliance & Registration</div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">Do you assist with PACRA business registration?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>Yes, absolutely. PACRA registration is one of our most requested services. We handle the entire process on your behalf — name search, documentation preparation, submission, and follow-up — typically completing registration within 3–7 business days.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">What licenses and permits can you help obtain?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>We assist with PACRA company and business name registration, ZEMA environmental permits, Patents and Companies Registration, ZRA tax registration (TPIN, VAT), council business operating licenses, sector-specific permits, and various other regulatory requirements depending on your industry.</p></div>
+        </div>
+      </div>
+      <div class="faq-cat">
+        <div class="faq-cat-title">Pricing & Timeline</div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">How much do your services cost?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>Our Starter package begins at K2,500 for basic services, our Growth package is K7,500 for comprehensive support, and Enterprise packages are custom-quoted based on scope. Book a free consultation and we'll recommend the right package for your budget and needs.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">How long does a typical project take to complete?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>PACRA registration: 3–7 business days. Logo and basic brand identity: 5–10 days. Full brand identity system: 2–3 weeks. Website (1–5 pages): 2–4 weeks. Business plan: 5–10 days. Full Growth package: 4–6 weeks total. Enterprise projects are planned individually.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">Is the initial consultation really free?<span class="faq-icon">+</span></button>
+          <div class="faq-ans"><p>Yes, completely free with no obligation. Our initial 30-minute consultation is genuinely free. We use this time to understand your business, diagnose your key challenges, and recommend the right solutions. You only pay when you decide to proceed with a service.</p></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:56px;padding:40px;background:var(--card);border:1px solid var(--border);border-radius:20px">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:12px">Still Have Questions?</h3>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:24px">Our team is ready to answer any question — however specific or detailed.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-hero-pri" onclick="showPage('contact')">Contact Our Team →</button>
+          <a href="https://wa.me/260970374033" target="_blank" class="btn-hero-sec" style="text-decoration:none">💬 WhatsApp Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════ PAGE: CONTACT ═══════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="breadcrumb"><button onclick="showPage('home')">Home</button> › <span>Contact Us</span></div>
+    <h1>Let's <span class="gold">Talk Business</span></h1>
+    <p>Book your free consultation today. Our team will respond within 24 hours with a tailored plan for your business.</p>
+  </div>
+  <section>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="sec-label">Get In Touch</div>
+        <h2 class="sec-title" style="font-size:42px">We'd Love to <span class="hi">Hear From You</span></h2>
+        <p style="color:var(--muted);font-size:14.5px;line-height:1.8;margin-bottom:36px;font-weight:300">Whether you're starting a new business, growing an existing one, or facing a specific challenge — we're here. Reach us through any channel below.</p>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h5>Lusaka Office</h5><p>Lusaka, Zambia<br/>Appointments available Monday–Friday</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📍</div><div><h5>Solwezi Office</h5><p>Solwezi, North-Western Province<br/>Copperbelt clients welcome</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📧</div><div><h5>Email</h5><p><a href="mailto:business@roviingroup.com" style="color:var(--gold);text-decoration:none">business@roviingroup.com</a><br/>We reply within 24 hours</p></div></div>
+        <div class="contact-item"><div class="contact-icon">📱</div><div><h5>Phone / WhatsApp</h5><p><a href="tel:+260970374033" style="color:var(--gold);text-decoration:none">+260 970 374 033</a><br/>Mon–Fri 08:00–17:00 CAT</p></div></div>
+        <div class="contact-item"><div class="contact-icon">🌐</div><div><h5>Website</h5><p><a href="https://www.roviingroup.com" target="_blank" style="color:var(--gold);text-decoration:none">www.roviingroup.com</a></p></div></div>
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600&q=80" alt="Our office" loading="lazy" style="width:100%;height:200px;object-fit:cover;border-radius:16px;margin-top:10px"/>
+      </div>
+      <div class="form-card">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:6px">Book Free Consultation</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:24px">Complete the form and we'll respond within 24 hours — guaranteed.</p>
+        <div class="form-row">
+          <input class="f-input" type="text" placeholder="First Name *"/>
+          <input class="f-input" type="text" placeholder="Last Name *"/>
+        </div>
+        <input class="f-input" type="email" placeholder="Email Address *" style="width:100%"/>
+        <input class="f-input" type="tel" placeholder="Phone / WhatsApp Number *" style="width:100%"/>
+        <input class="f-input" type="text" placeholder="Business Name" style="width:100%"/>
+        <select class="f-input" style="width:100%">
+          <option value="">Select Service Needed *</option>
+          <option>Business Advisory</option>
+          <option>Branding & Identity</option>
+          <option>Tech Solutions (Website / Software)</option>
+          <option>Licenses & Compliance (PACRA, ZEMA etc.)</option>
+          <option>Capacity Building & Training</option>
+          <option>Financial Fuel (Business Plan / Funding)</option>
+          <option>Multiple Services / Full Package</option>
+        </select>
+        <select class="f-input" style="width:100%">
+          <option value="">Business Stage *</option>
+          <option>Idea / Pre-launch</option>
+          <option>Startup (0–2 years)</option>
+          <option>Growing (2–5 years)</option>
+          <option>Established (5+ years)</option>
+          <option>Enterprise / Large Organization</option>
+        </select>
+        <select class="f-input" style="width:100%">
+          <option value="">Preferred Contact Method</option>
+          <option>WhatsApp</option>
+          <option>Phone Call</option>
+          <option>Email</option>
+          <option>Video Call (Zoom / Meet)</option>
+        </select>
+        <textarea class="f-input" style="width:100%" placeholder="Describe your business challenge or goal in a few sentences... *"></textarea>
+        <button class="btn-submit" id="submitBtn" onclick="handleSubmit()">🚀 Submit Free Consultation Request</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:14px">🔒 Your information is 100% confidential. No spam. No obligation.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div class="nav-mark">R</div>
+        <div class="nav-name">Roviin Business Solutions<small>Part of The Roviin Group</small></div>
+      </div>
+      <p class="footer-desc">Positioning businesses and brands for everyday success through strategy, technology, creative excellence, and smart solutions built for the African market.</p>
+      <div class="f-socials">
+        <a class="f-social" href="#" title="Facebook">f</a>
+        <a class="f-social" href="#" title="LinkedIn">in</a>
+        <a class="f-social" href="#" title="Twitter/X">𝕏</a>
+        <a class="f-social" href="#" title="Instagram">◻</a>
+        <a class="f-social" href="#" title="YouTube">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h6>Services</h6>
+      <ul>
+        <li><button onclick="showPage('services')">Business Advisory</button></li>
+        <li><button onclick="showPage('services')">Branding & Identity</button></li>
+        <li><button onclick="showPage('services')">Tech Solutions</button></li>
+        <li><button onclick="showPage('services')">Licenses & Compliance</button></li>
+        <li><button onclick="showPage('services')">Capacity Building</button></li>
+        <li><button onclick="showPage('services')">Financial Fuel</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Company</h6>
+      <ul>
+        <li><button onclick="showPage('about')">About Us</button></li>
+        <li><button onclick="showPage('about')">Our Team</button></li>
+        <li><button onclick="showPage('portfolio')">Portfolio</button></li>
+        <li><button onclick="showPage('blog')">Blog & Insights</button></li>
+        <li><button onclick="showPage('pricing')">Pricing</button></li>
+        <li><button onclick="showPage('faq')">FAQ</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h6>Contact</h6>
+      <ul>
+        <li><button onclick="showPage('contact')">Book Consultation</button></li>
+        <li><button onclick="location.href='mailto:business@roviingroup.com'">business@roviingroup.com</button></li>
+        <li><button onclick="location.href='tel:+260970374033'">+260 970 374 033</button></li>
+        <li><button onclick="location.href='https://wa.me/260970374033'">WhatsApp Us</button></li>
+        <li><button onclick="showPage('contact')">Lusaka Office</button></li>
+        <li><button onclick="showPage('contact')">Solwezi Office</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Roviin Business Solutions — Part of The Roviin Group. All rights reserved.</p>
+    <div class="footer-links">
+      <button>Privacy Policy</button>
+      <button>Terms of Service</button>
+      <button>Cookie Policy</button>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/260970374033" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- AI CHAT -->
+<div class="ai-chat-wrap">
+  <div class="ai-panel" id="aiPanel">
+    <div class="ai-head">
+      <div class="ai-av">🤖</div>
+      <div class="ai-head-info"><h5>Roviin AI Assistant</h5><p>● Online — Ask anything</p></div>
+      <button class="ai-close" onclick="toggleAI()">×</button>
+    </div>
+    <div class="ai-msgs" id="aiMsgs">
+      <div class="ai-msg b"><div class="ai-bubble">👋 Hello! I'm the Roviin AI Assistant. Ask me about our services, pricing, locations, or how we can help your business succeed!</div></div>
+    </div>
+    <div class="ai-input-row">
+      <input class="ai-inp" id="aiInp" placeholder="Ask anything..." onkeydown="if(event.key==='Enter')aiSend()"/>
+      <button class="ai-send" onclick="aiSend()">→</button>
+    </div>
+  </div>
+  <button class="ai-chat-btn" onclick="toggleAI()" title="Chat with AI">💬</button>
+</div>
+
+<!-- COOKIE -->
+<div class="cookie" id="cookieBar">
+  <p>🍪 We use cookies to enhance your experience. By continuing to use our website, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Cookie Policy</a>.</p>
+  <div class="c-btns">
+    <button class="c-acc" onclick="document.getElementById('cookieBar').style.display='none'">Accept All</button>
+    <button class="c-dec" onclick="document.getElementById('cookieBar').style.display='none'">Decline</button>
+  </div>
+</div>
+
+<script>
+// ── CURSOR ──
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{curR.style.left=e.clientX+'px';curR.style.top=e.clientY+'px'},60);
+});
+document.querySelectorAll('button,a,.srv-card,.testi-card,.blog-card,.team-card,.gallery-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';curR.style.width='52px';curR.style.height='52px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';curR.style.width='38px';curR.style.height='38px'});
+});
+
+// ── PAGE NAVIGATION ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+  document.querySelectorAll('.nav-links button').forEach(b=>{b.classList.remove('active');if(b.id==='nl-'+id)b.classList.add('active')});
+  if(id==='home')runCounters();
+  closeMobile();
+}
+
+// ── MOBILE MENU ──
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',scrollY>50);
+  document.getElementById('backTop').classList.toggle('show',scrollY>400);
+});
+
+// ── COUNTERS ──
+function animCount(el,target){
+  let v=0;const d=1800;const step=target/(d/16);
+  const t=setInterval(()=>{v=Math.min(v+step,target);el.textContent=Math.floor(v);if(v>=target)clearInterval(t)},16);
+}
+function runCounters(){
+  document.querySelectorAll('.cnt').forEach(el=>{
+    animCount(el,parseInt(el.dataset.t));
+  });
+  // hero stats
+  const h=[{id:'h1',t:200},{id:'h2',t:94},{id:'h3',t:450}];
+  h.forEach(x=>{const el=document.getElementById(x.id);if(el)animCount(el,x.t)});
+}
+const statsObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){runCounters();statsObs.disconnect()}})},{threshold:0.3});
+const sr=document.querySelector('.stats-row');if(sr)statsObs.observe(sr);
+setTimeout(runCounters,600);
+
+// ── FAQ ──
+function toggleFaq(btn){
+  const ans=btn.nextElementSibling,isOpen=btn.classList.contains('open');
+  document.querySelectorAll('.faq-btn').forEach(b=>{b.classList.remove('open');b.nextElementSibling.style.maxHeight='0'});
+  if(!isOpen){btn.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}
+}
+
+// ── AI CHAT ──
+function toggleAI(){document.getElementById('aiPanel').classList.toggle('open')}
+const aiReplies={
+  service:"We offer: 💡 Business Advisory, 🎨 Branding & Identity, ⚙️ Tech Solutions, 📋 Licenses & Compliance, 🎓 Capacity Building, and 💰 Financial Fuel. Click 'Services' in the menu to explore each one!",
+  price:"Our packages start at K2,500 (Starter), K7,500 (Growth), and Custom (Enterprise). All include a free initial consultation. Click 'Pricing' to see full details!",
+  location:"We have offices in Lusaka and Solwezi, and serve clients across all of Zambia remotely. Email: business@roviingroup.com | WhatsApp: +260 970 374 033",
+  contact:"Reach us at: 📧 business@roviingroup.com | 📱 +260 970 374 033 | Or click 'Contact' in the menu to book your free consultation!",
+  pacra:"Yes! We handle the full PACRA registration process for you — name search, docs, submission, and follow-up. Usually done in 3–7 business days.",
+  brand:"Our branding service includes logo design, brand guidelines, color palettes, typography systems, social media kits, and print materials. Full identity from scratch!",
+  consult:"Your first consultation is completely FREE with no obligation. Just click 'Contact' in the menu or WhatsApp us at +260 970 374 033 to book!",
+  default:"Great question! For the most accurate answer, I recommend booking a free consultation with our team at business@roviingroup.com or WhatsApp +260 970 374 033. They will give you a personalized response!"
+};
+function aiSend(){
+  const inp=document.getElementById('aiInp'),msgs=document.getElementById('aiMsgs');
+  const msg=inp.value.trim();if(!msg)return;
+  msgs.innerHTML+=`<div class="ai-msg u"><div class="ai-bubble">${msg}</div></div>`;
+  inp.value='';
+  const tid='ty_'+Date.now();
+  msgs.innerHTML+=`<div class="ai-msg b" id="${tid}"><div class="typing"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+  msgs.scrollTop=9999;
+  setTimeout(()=>{
+    document.getElementById(tid)?.remove();
+    const l=msg.toLowerCase();
+    let r=aiReplies.default;
+    if(/service|offer|what do|help me with/.test(l))r=aiReplies.service;
+    else if(/price|cost|kwacha|package|pay|fee/.test(l))r=aiReplies.price;
+    else if(/where|location|office|address|city|lusaka|solwezi/.test(l))r=aiReplies.location;
+    else if(/contact|reach|email|phone|call|number/.test(l))r=aiReplies.contact;
+    else if(/pacra|register|compliance|licen|zema/.test(l))r=aiReplies.pacra;
+    else if(/brand|logo|design|identity|colour/.test(l))r=aiReplies.brand;
+    else if(/consult|free|book|appointment/.test(l))r=aiReplies.consult;
+    msgs.innerHTML+=`<div class="ai-msg b"><div class="ai-bubble">${r}</div></div>`;
+    msgs.scrollTop=9999;
+  },1400);
+}
+
+// ── FORM SUBMIT ──
+function handleSubmit(){
+  const btn=document.getElementById('submitBtn');
+  btn.textContent='✅ Request Received! We\'ll contact you within 24 hours.';
+  btn.style.background='linear-gradient(135deg,#00C896,#0EC4B5)';
+  btn.disabled=true;
+}
+
+// ── SCROLL REVEAL ──
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}})
+},{threshold:0.08});
+document.querySelectorAll('.srv-card,.price-card,.testi-card,.blog-card,.team-card,.process-step,.gallery-item').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(32px)';el.style.transition='opacity 0.65s ease,transform 0.65s ease';
+  revObs.observe(el);
+});
+</script>
+</body>
+</html>
